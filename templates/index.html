@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personalized Productivity Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4caf50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .result, .tips {
+            background: #e0f7fa;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📈 Personalized Productivity Predictor</h1>
+
+    <form action="/predict" method="post">
+        <input type="number" name="study_hours" step="0.1" placeholder="Study Hours (per day)" required>
+        <input type="number" name="sleep_hours" step="0.1" placeholder="Sleep Hours (per day)" required>
+        <input type="number" name="focus_score" step="1" min="1" max="10" placeholder="Focus Score (1-10)" required>
+        <input type="number" name="breaks" step="1" placeholder="Number of Breaks" required>
+        <select name="physical_activity" required>
+            <option value="">Physical Activity?</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+        <input type="number" name="screen_time" step="0.1" placeholder="Screen Time (hours/day)" required>
+        <select name="mood" required>
+            <option value="">Mood</option>
+            <option value="2">Happy</option>
+            <option value="0">Neutral</option>
+            <option value="1">Sad</option>
+        </select>
+
+        <button type="submit">Predict Productivity</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>🎯 Predicted Productivity Score: {{ prediction }}/10</h2>
+    </div>
+    <div class="tips">
+        <h3>✅ Personalized Suggestions:</h3>
+        <ul>
+            {% for tip in tips %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Productivity Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .result-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .score {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .suggestion {
+            font-size: 20px;
+            color: #555;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <h2>Your Productivity Score</h2>
+        <div class="score">{{ score }}</div>
+        <div class="suggestion">{{ suggestion }}</div>
+        <a href="/">Predict Again</a>
+    </div>
+</body>
+</html>
